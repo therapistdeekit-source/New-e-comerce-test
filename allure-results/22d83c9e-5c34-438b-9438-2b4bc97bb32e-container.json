@@ -1,0 +1,1 @@
+{"uuid": "64236ab9-dd59-4950-8715-336bfe2a8edf", "befores": [{"name": "pytestbdd_stepdef_when_I add \"Blue Top\" to the cart", "status": "passed", "start": 1794991145925, "stop": 1794991145925}], "afters": [{"name": "pytestbdd_stepdef_when_I add \"Blue Top\" to the cart::<lambda>", "start": 1794991158447}], "start": 1794991145925, "stop": 1794991158447}

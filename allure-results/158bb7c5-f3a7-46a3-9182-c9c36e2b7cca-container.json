@@ -1,0 +1,1 @@
+{"uuid": "4dac2c97-f733-4601-9f20-80c24b6504a0", "befores": [{"name": "pytestbdd_stepdef_when_I submit valid test card details", "status": "passed", "start": 1794991109859, "stop": 1794991109860}], "afters": [{"name": "pytestbdd_stepdef_when_I submit valid test card details::<lambda>", "start": 1794991121285}], "start": 1794991109859, "stop": 1794991121285}

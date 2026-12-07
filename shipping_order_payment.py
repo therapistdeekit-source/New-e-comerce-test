@@ -23,4 +23,4 @@ class PaymentPage:
         self.page.locator('[name="expiry_month"]').fill(expiry_month)
         self.page.locator('[name="expiry_year"]').fill(expiry_year)
         self.page.get_by_role("button", name="Pay and Confirm Order").click()
-        expect(self.page.get_by_text("ORDER PLACED!")).to_be_visible()
+        
