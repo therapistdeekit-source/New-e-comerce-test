@@ -1,7 +1,7 @@
 from pytest_bdd import given, scenario, then, when
 from playwright.sync_api import Page, expect
 
-from shipping_order_payment import PaymentPage
+from Page.shipping_order_payment import PaymentPage
 
 
 @scenario(

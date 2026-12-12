@@ -1,6 +1,6 @@
 
 from playwright.sync_api import Page, expect
-from playwright.async_api import Page
+
 
 
 class SignupPage:
@@ -63,6 +63,7 @@ class SignupPage:
                 "Account Created! Congratulations! Your new account has been successfully"
             )
         ).to_be_visible()
+        self.page.get_by_role("link", name="Continue").click()
 
     def enter_login_email(self, email: str) -> None:
         login_form = self.page.locator("form").filter(has_text="Login")

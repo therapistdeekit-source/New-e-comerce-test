@@ -1,0 +1,20 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Pytest
+.pytest_cache/
+
+# Allure reports
+allure-results/
+allure-report/
+
+# Mac system files
+.DS_Store
+
+# Test reports
+report.html

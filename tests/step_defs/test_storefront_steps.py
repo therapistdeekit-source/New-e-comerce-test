@@ -3,8 +3,8 @@ import re
 from playwright.sync_api import Page, expect
 from pytest_bdd import given, scenario, then, when
 
-from addtocart_page import Addtopage
-from searchproduct_page import SearchproductPage
+from Page.addtocart_page import Addtopage
+from Page.searchproduct_page import SearchproductPage
 
 
 @scenario("../features/storefront.feature", "Homepage loads")

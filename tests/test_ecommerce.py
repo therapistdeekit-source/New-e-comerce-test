@@ -2,10 +2,10 @@ from uuid import uuid4
 
 import pytest
 from playwright.sync_api import Page, expect, sync_playwright
-from searchproduct_page import SearchproductPage
-from addtocart_page import Addtopage
-from shipping_page import Shippingpage
-from Signup.signup_page import SignupPage
+from Page.searchproduct_page import SearchproductPage
+from Page.addtocart_page import Addtopage
+from Page.shipping_page import Shippingpage
+from Page.signup_page import SignupPage
 
 
 @pytest.fixture
@@ -60,8 +60,8 @@ def test_signup(page: Page):
     signup_page = SignupPage(page)
     signup_page.register(**_signup_credentials())
     page.get_by_role("link", name="Delete Account").click()
-    expect(page.locator("data-test=\"delete-account\"]"))
     expect(page.get_by_text("ACCOUNT DELETED!")).to_be_visible()
+    page.get_by_role("link", name="Continue").click()
     
 
 def test_login(page: Page):
@@ -70,15 +70,20 @@ def test_login(page: Page):
     login.enter_login_email("december@gmail.com")
     login.enter_password("december")
     login.click_login_button()
+    expect(page.get_by_text("Logged in as December")).to_be_visible()
 
 def test_proceed_to_checkout(page: Page):
-    credentials = _signup_credentials()
-    SignupPage(page).register(**credentials)
-    page.get_by_text("Continue", exact=True).click()
-    expect(page.get_by_text(f"Logged in as {credentials['username']}")).to_be_visible()
+    page.goto("https://automationexercise.com/login")
+    login = SignupPage(page)
+    login.enter_login_email("december@gmail.com")
+    login.enter_password("december")
+    login.click_login_button()
+    expect(page.get_by_text("Logged in as December")).to_be_visible()
     Addtopage(page).add_to_cart("Blue Top")
     Shippingpage(page).proceed_to_checkout()
+    expect(page.locator('[data-qa="name-on-card"]')).to_be_visible()
 
 def test_enter_payment_details(page: Page):
     shipping_page = Shippingpage(page)
+    shipping_page.proceed_to_checkout()
     shipping_page.enter_payment_details()

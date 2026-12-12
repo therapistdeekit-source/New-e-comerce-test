@@ -1,6 +1,6 @@
 from playwright.sync_api import expect
-from Signup.signup_page import SignupPage
-from Signup.login_page import LoginPage
+from Page.signup_page import SignupPage
+from Page.login_page import LoginPage
 
 
 class Addtopage:
